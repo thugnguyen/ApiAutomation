@@ -1,8 +1,8 @@
 export type HttpMethod = 'GET' | 'POST' | 'PUT' | 'DELETE' | 'PATCH';
-export interface Request <Tbody> {
+export interface Request {
     url: string;
     method: HttpMethod;
-    requestBody?: Tbody;
+    requestBody?: string;
     headers?: Record<string, string>;
     //response?: Tresponse;
 }
