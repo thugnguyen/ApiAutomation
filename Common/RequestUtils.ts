@@ -6,7 +6,7 @@ export interface ApiResponse<Tresponse> {
     responseBody?: Tresponse;
 }
 export class RequestUtils {
-    async executeRequest<Tbody, Tresponse>(request: Request<Tbody>): Promise<ApiResponse<Tresponse>> {
+    async executeRequest(request: Request): Promise<ApiResponse<Response>> {
         const response = await fetch(request.url, {
             method: request.method,
             headers: {
@@ -18,7 +18,7 @@ export class RequestUtils {
         const statusCode: number = response.status;
         return{
             status: statusCode,
-            responseBody: await response.json()
+            responseBody: await response.json() as Response,
         };
     }
 
@@ -29,14 +29,14 @@ export class RequestUtils {
      * @param value 
      * @returns 
      */
-    updateRequestBody(orignalRequestFilePath: string, key: string, value: string): string {
-        let result: string = "";
-        const copyRequestFilePath = orignalRequestFilePath.replace('.json', '_copy.json');
-        const jsonUtils: JsonUtils = new JsonUtils();
-        jsonUtils.copyFile(orignalRequestFilePath, copyRequestFilePath);
-        const copyRequestData = jsonUtils.readDataFromJson(copyRequestFilePath);
-        result = jsonUtils.changeValueByKey(copyRequestData, key, value);
-        fs.writeFileSync(copyRequestFilePath, result);
-        return result;
-    }
+    // updateRequestBody(orignalRequestFilePath: string, key: string, value: string): string {
+    //     let result: string = "";
+    //     const copyRequestFilePath = orignalRequestFilePath.replace('.json', '_copy.json');
+    //     const jsonUtils: JsonUtils = new JsonUtils();
+    //     jsonUtils.copyFile(orignalRequestFilePath, copyRequestFilePath);
+    //     const copyRequestData = jsonUtils.readDataFromJson(copyRequestFilePath);
+    //     result = jsonUtils.changeValueByKey(copyRequestData, key, value);
+    //     fs.writeFileSync(copyRequestFilePath, result);
+    //     return result;
+    // }
 }
